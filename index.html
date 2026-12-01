@@ -139,8 +139,8 @@ a.r-value:hover{color:var(--accent)}
 code{font-family:var(--f-mono);font-size:.85em;color:var(--accent)}
 
 .chips{display:flex;flex-wrap:wrap;gap:.4rem}
-.chip{font-size:.8rem;font-weight:600;padding:.22rem .6rem;border-radius:999px;border:1px solid var(--line);color:var(--fg);background:var(--surface);transition:all .2s}
-.chip:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 14px -8px var(--accent)}
+.chip{font-size:.8rem;font-weight:600;padding:.22rem .6rem;border-radius:999px;border:1px solid var(--line);color:var(--fg);background:var(--surface);transition:color .2s,border-color .2s,box-shadow .2s,translate .2s}
+.chip:hover{border-color:var(--accent);color:var(--accent);translate:0 -2px;box-shadow:0 6px 14px -8px var(--accent)}
 .stack{display:grid;gap:.7rem;margin-top:.3rem}
 .stack-row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:.75rem;align-items:start}
 .stack-row > span{font-family:var(--f-display);font-weight:700;font-size:1.05rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);padding-top:.1rem}
@@ -190,6 +190,11 @@ html.lenis,html.lenis body{height:auto}
    will-change solo per i blocchi vicini allo schermo, per non sprecare memoria GPU */
 .cyl{backface-visibility:hidden;transform-origin:50% 0}
 .cyl.live{will-change:transform,opacity}
+/* parole avvolte dallo script: inline-block così ognuna può ruotare; quelle della stessa riga
+   ruotano attorno allo stesso asse, quindi la riga si piega come un pezzo unico */
+.w{display:inline-block}
+.lead em .w{background:linear-gradient(transparent 62%,var(--accent-soft) 62%)}
+.js-lines .lead em{background:none}
 
 @keyframes popIn{from{opacity:0;transform:scale(.5) translateY(8px)}}
 @keyframes rise{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
@@ -441,21 +446,65 @@ html.lenis,html.lenis body{height:auto}
   const root=document.documentElement;
   const docTop=el=>{let y=0;while(el){y+=el.offsetTop;el=el.offsetParent}return y};
 
-  /* righe/blocchi del cilindro: se un blocco ne contiene altri (es. il corso AWS con le sue righe),
-     si animano le righe e non il contenitore, così le trasformazioni non si sommano */
-  const SEL='.sec-h,.lead,.t-item,.stack-row,.skills li,.cert li,.soft li,.side-box,.hobby p,.sec > .chips';
-  let picked=[...document.querySelectorAll(SEL)].flatMap(el=>
-    el.matches('.t-item') && el.querySelector('.stack-row') ? [...el.children].filter(c=>!c.classList.contains('stack')) : [el]);
-  const pickedSet=new Set(picked);
-  picked=picked.filter(el=>{for(let p=el.parentElement;p;p=p.parentElement) if(pickedSet.has(p)) return false; return true});
-  const units=reduce?[]:picked.map(el=>{el.classList.add('cyl');return {el,top:0,h:0,s:'',o:'',org:'',live:false}});
+  const docLeft=el=>{let x=0;while(el){x+=el.offsetLeft;el=el.offsetParent}return x};
+
+  /* cilindro riga per riga:
+     - BLOCK: elementi che si piegano interi (titoli, etichette, icone, il riquadro lingue)
+     - TEXT: paragrafi spezzati in parole; le parole si raggruppano per riga visiva a ogni cambio di layout
+     - ITEMS: contenitori a capo automatico (chip, date/luoghi) i cui figli si raggruppano per riga */
+  const BLOCK='.sec-h,.stack-row > span,.skills li > svg,.cert li > svg,.side-box';
+  const TEXT='.lead,.t-item > h3,.t-item > p,.skills li,.cert li,.soft li,.hobby p';
+  const ITEMS='.chips,.t-meta';
+  const outside=el=>!el.parentElement.closest('.side-box');
+
+  function splitWords(el){
+    /* nei contenitori grid/flex il testo "sciolto" diventerebbe tanti elementi di griglia: prima lo si racchiude */
+    if(/grid|flex/.test(getComputedStyle(el).display))
+      [...el.childNodes].forEach(n=>{if(n.nodeType===3 && n.data.trim()){const sp=document.createElement('span');n.replaceWith(sp);sp.appendChild(n)}});
+    const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), nodes=[];
+    while(tw.nextNode()) if(tw.currentNode.data.trim()) nodes.push(tw.currentNode);
+    nodes.forEach(n=>{
+      const f=document.createDocumentFragment();
+      n.data.split(/(\s+)/).forEach(t=>{if(!t) return;
+        if(/^\s+$/.test(t)) f.appendChild(document.createTextNode(t));
+        else{const w=document.createElement('span');w.className='w';w.textContent=t;f.appendChild(w)}});
+      n.replaceWith(f);
+    });
+    return [...el.querySelectorAll('.w')];
+  }
+
+  /* gruppi = elenchi di elementi che vanno divisi in righe; i blocchi sono gruppi di un solo elemento */
+  const groups=[];
+  if(!reduce){
+    root.classList.add('js-lines');
+    document.querySelectorAll(BLOCK).forEach(el=>{if(el.matches('.side-box')||outside(el)) groups.push({items:[el],block:true})});
+    document.querySelectorAll(TEXT).forEach(el=>{if(outside(el)) groups.push({items:splitWords(el)})});
+    document.querySelectorAll(ITEMS).forEach(el=>{if(outside(el)) groups.push({items:[...el.children]})});
+    groups.forEach(g=>g.items.forEach(el=>el.classList.add('cyl')));
+  }
+  let units=[]; /* righe: ricalcolate in measure() */
 
   const lines=[...document.querySelectorAll('.timeline')].map(el=>({el,top:0,h:1,p:''}));
   const bar=document.querySelector('.progress'), sig=document.getElementById('signal'), hero=document.querySelector('.hero');
   let maxScroll=0, heroH=0;
 
   function measure(){ /* solo letture, tutte insieme */
-    units.forEach(u=>{u.top=docTop(u.el);u.h=u.el.offsetHeight});
+    /* le trasformazioni non toccano offsetTop/offsetLeft: le misure sono quelle del layout piatto */
+    units=[];
+    groups.forEach(g=>{
+      let line=null, last=null;
+      g.items.forEach(el=>{
+        const it={el,top:docTop(el),left:docLeft(el),w:el.offsetWidth,h:el.offsetHeight,ot:'',ob:'',org:'',s:'',o:''};
+        if(!line || (!g.block && (it.left<last.left || it.top>=last.top+last.h*.6))){line={items:[],top:1e9,bot:-1e9,l:1e9,r:-1e9,live:false,s:'',o:'',side:''};units.push(line)}
+        line.items.push(it); last=it;
+        line.top=Math.min(line.top,it.top); line.bot=Math.max(line.bot,it.top+it.h);
+        line.l=Math.min(line.l,it.left); line.r=Math.max(line.r,it.left+it.w);
+      });
+    });
+    /* asse di rotazione comune: centro orizzontale della riga, bordo superiore o inferiore della riga */
+    units.forEach(u=>{u.h=u.bot-u.top; const cx=(u.l+u.r)/2;
+      u.items.forEach(it=>{const x=(cx-it.left).toFixed(1)+'px ';
+        it.ot=x+(u.top-it.top).toFixed(1)+'px'; it.ob=x+(u.bot-it.top).toFixed(1)+'px'})});
     lines.forEach(l=>{l.top=docTop(l.el);l.h=l.el.offsetHeight||1});
     maxScroll=root.scrollHeight-innerHeight;
     heroH=hero.offsetHeight;
@@ -470,24 +519,27 @@ html.lenis,html.lenis body{height:auto}
     for(const u of units){
       const top=u.top-y, bot=top+u.h;
       const near=bot>-vh*.35 && top<vh*1.35;
-      if(near!==u.live){u.live=near;u.el.classList.toggle('live',near)}
+      if(near!==u.live){u.live=near;if(u.items.length===1) u.items[0].el.classList.toggle('live',near)}
       if(!near) continue;
       /* distanza dal centro dello schermo misurata dal bordo più vicino:
          un blocco alto che copre il centro resta piatto */
-      let deg=0, op=1, org='50% 0%';
+      let deg=0, op=1, side='t';
       if(top>cb){           /* sotto il centro: si curva all'indietro, si appiattisce salendo */
         const f=smooth(.06,1,(top-cb)/halfB);
         deg=-f*72; op=1-Math.pow(f,1.15);
       }else if(bot<c){      /* sopra il centro: curvatura più dolce, resta leggibile */
         const f=smooth(.3,1.15,(c-bot)/half);
-        deg=f*48; op=1-f*.75; org='50% 100%';
+        deg=f*48; op=1-f*.75; side='b';
       }
       const z=-R*(1-Math.cos(deg*Math.PI/180));
       const s='perspective(1100px) translateZ('+z.toFixed(1)+'px) rotateX('+deg.toFixed(2)+'deg)';
       const o=Math.max(0,op).toFixed(3);
-      if(s!==u.s){u.el.style.transform=s;u.s=s}
-      if(o!==u.o){u.el.style.opacity=o;u.o=o}
-      if(org!==u.org){u.el.style.transformOrigin=org;u.org=org}
+      for(const it of u.items){
+        const org=side==='t'?it.ot:it.ob, st=it.el.style;
+        if(s!==it.s){st.transform=s;it.s=s}
+        if(o!==it.o){st.opacity=o;it.o=o}
+        if(org!==it.org){st.transformOrigin=org;it.org=org}
+      }
     }
   }
 
