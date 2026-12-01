@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Giuseppe Giarratana</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: banda blu con onda → biglietto da visita centrato (stile card) con pulsanti → CV a due colonne */
+:root{
+  --band:#1b2f8f; --band-2:#14246f; --on-band:#ffffff; --on-band-soft:rgba(255,255,255,.72);
+  --accent:#1690c7; --accent-soft:#e3f2fa; --on-accent:#ffffff;
+  --linkedin:#0a66c2;
+  --bg:#f2f4fa; --surface:#ffffff; --fg:#121a33; --muted:#59627f; --line:#d8ddeb;
+  --f-display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --band:#16246e; --band-2:#0f1a52; --on-band:#ffffff; --on-band-soft:rgba(255,255,255,.7);
+  --accent:#4cc0ee; --accent-soft:#12304a; --on-accent:#0b1023;
+  --linkedin:#3b8fe0;
+  --bg:#0b1023; --surface:#131a35; --fg:#e6eaf6; --muted:#98a2c3; --line:#263058; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --band:#16246e; --band-2:#0f1a52; --on-band:#ffffff; --on-band-soft:rgba(255,255,255,.7);
+  --accent:#4cc0ee; --accent-soft:#12304a; --on-accent:#0b1023;
+  --linkedin:#3b8fe0;
+  --bg:#0b1023; --surface:#131a35; --fg:#e6eaf6; --muted:#98a2c3; --line:#263058; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.05}
+p{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+/* ---------- HERO con onda ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--band),var(--band-2));
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);height:calc(env(safe-area-inset-top,0px) + 230px)}
+#signal{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:90px;display:block}
+.hero-wave path{fill:var(--bg)}
+
+/* ---------- BIGLIETTO ---------- */
+.card-wrap{max-width:560px;margin:-120px auto 0;position:relative;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 50px -26px rgba(10,20,70,.5);padding:1.75rem 1.5rem 1.25rem;animation:rise .7s ease-out both}
+.id{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:center;padding-bottom:1.25rem;border-bottom:1px solid var(--line)}
+.mono{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--band);color:var(--on-band);
+  font-family:var(--f-display);font-weight:800;font-size:1.6rem;letter-spacing:.04em}
+.id-text{border-left:3px solid var(--accent);padding-left:.9rem;min-width:0}
+.id h1{font-size:clamp(1.9rem,6.5vw,2.5rem);font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+.id p{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:.25rem}
+
+.rows{display:grid;padding-top:.5rem}
+.row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:.9rem;align-items:center;padding:.7rem 0}
+.row + .row{border-top:1px dashed var(--line)}
+.r-ico{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent)}
+.r-ico svg{width:20px;height:20px}
+.r-body{min-width:0}
+.r-label{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.r-value{display:block;font-weight:600;font-size:1.08rem;color:var(--fg);text-decoration:none;overflow-wrap:anywhere}
+a.r-value:hover{color:var(--accent)}
+.copy{width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:var(--fg);cursor:pointer;transition:background .2s,color .2s}
+.copy:hover{background:var(--accent-soft);color:var(--accent)}
+.copy svg{width:20px;height:20px}
+.copy.ok{background:var(--accent);color:var(--on-accent)}
+
+.actions{display:grid;gap:.75rem;margin-top:1.25rem;animation:rise .7s .15s ease-out both}
+.btn{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:56px;padding:.8rem 1.2rem;border-radius:14px;
+  font-family:var(--f-body);font-weight:700;font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:0;
+  transition:transform .15s,box-shadow .2s,filter .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn:active{transform:translateY(0)}
+.btn.save{background:var(--accent);color:var(--on-accent);box-shadow:0 12px 24px -12px var(--accent)}
+.btn.li{background:var(--linkedin);color:#ffffff;box-shadow:0 12px 24px -14px var(--linkedin)}
+.toast{font-size:.85rem;color:var(--muted);text-align:center;min-height:1.2em}
+
+/* ---------- CV ---------- */
+.cv{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:3rem;padding-block:4rem}
+.sec{display:grid;gap:1.25rem}
+.main{display:grid;gap:3.25rem;min-width:0}
+.side{display:grid;gap:2.25rem;align-content:start;min-width:0}
+.sec-h{display:flex;align-items:center;gap:.75rem;font-size:1.65rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.03em}
+.sec-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.lead{font-size:1.15rem;max-width:65ch}
+.lead em{font-style:normal;background:linear-gradient(transparent 62%,var(--accent-soft) 62%)}
+.cv-kicker{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center;padding-top:3rem}
+
+.timeline{position:relative;display:grid;gap:2rem;padding-left:2rem}
+.timeline::before,.timeline .fill{content:"";position:absolute;left:6px;top:.4rem;bottom:.4rem;width:2px;background:var(--line)}
+.timeline .fill{background:var(--accent);transform-origin:top;transform:scaleY(var(--p,1))}
+.t-item{position:relative;display:grid;gap:.5rem}
+.t-item::before{content:"";position:absolute;left:calc(-2rem + 1px);top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
+.t-item.now::before{background:var(--accent);animation:ping 2.2s infinite}
+.t-meta{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:baseline}
+.t-item h3{font-size:1.4rem;font-weight:700}
+.when{font-family:var(--f-mono);font-size:.78rem;color:var(--accent);background:var(--accent-soft);padding:.15rem .5rem;border-radius:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.where{font-size:.9rem;color:var(--muted);font-weight:500}
+.t-item p{max-width:68ch}
+.t-item p.note{color:var(--muted);font-size:.95rem}
+code{font-family:var(--f-mono);font-size:.85em;color:var(--accent)}
+
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{font-size:.8rem;font-weight:600;padding:.22rem .6rem;border-radius:999px;border:1px solid var(--line);color:var(--fg);background:var(--surface);transition:all .2s}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.stack{display:grid;gap:.7rem;margin-top:.3rem}
+.stack-row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:.75rem;align-items:start}
+.stack-row > span{font-family:var(--f-display);font-weight:700;font-size:1.05rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);padding-top:.1rem}
+
+ul.clean{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+.skills li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:.6rem;max-width:68ch}
+.skills svg,.cert svg{width:18px;height:18px;color:var(--accent);margin-top:.2rem}
+
+.side .sec-h{font-size:1.35rem}
+.side-box{background:var(--band);color:var(--on-band);border-radius:16px;padding:1.5rem;display:grid;gap:1rem}
+.side-box .sec-h{color:var(--on-band)}
+.side-box .sec-h::after{background:var(--on-band-soft);opacity:.4}
+.lang{font-weight:600;font-size:1.05rem}
+.cert li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:.5rem;font-size:.95rem;line-height:1.4}
+.cert svg{margin-top:.1rem}
+.soft li{display:grid;gap:.15rem;font-size:.93rem;color:var(--muted);line-height:1.5}
+.soft b{color:var(--fg);font-family:var(--f-display);font-size:1.1rem;letter-spacing:.02em}
+.hobby p{font-size:.93rem;color:var(--muted)}
+.hobby p b{color:var(--fg)}
+
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+footer .wrap{padding-block:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.gdpr{flex-basis:100%;font-size:.8rem;font-style:italic;line-height:1.5;max-width:80ch;padding-bottom:.75rem;margin-bottom:.25rem;border-bottom:1px dashed var(--line)}
+
+.reveal.go{animation:rise .6s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}70%,100%{box-shadow:0 0 0 10px transparent}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+@media (max-width:900px){.cv{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){
+  .card{padding:1.4rem 1.1rem 1rem}
+  .mono{width:52px;height:52px;font-size:1.3rem}
+  .stack-row{grid-template-columns:minmax(0,1fr);gap:.35rem}
+  .cv{padding-block:3rem}
+}
+</style>
+
+<header class="hero" aria-hidden="true">
+  <canvas id="signal"></canvas>
+  <svg class="hero-wave" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,60 C240,10 480,10 720,45 C960,80 1200,85 1440,30 L1440,90 L0,90 Z"/></svg>
+</header>
+
+<div class="card-wrap">
+  <section class="card" aria-label="Biglietto da visita">
+    <div class="id">
+      <div class="mono" aria-hidden="true">GG</div>
+      <div class="id-text">
+        <h1>Giuseppe Giarratana</h1>
+        <p>Ingegnere informatico e delle telecomunicazioni</p>
+      </div>
+    </div>
+    <div class="rows">
+      <div class="row">
+        <div class="r-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></div>
+        <div class="r-body"><div class="r-label">Telefono</div><a class="r-value" id="v-phone" href="tel:+393668312702">+39 366 831 2702</a></div>
+        <button class="copy" type="button" data-copy="v-phone" aria-label="Copia numero di telefono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button>
+      </div>
+      <div class="row">
+        <div class="r-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+        <div class="r-body"><div class="r-label">E-mail</div><a class="r-value" id="v-email" href="mailto:ggiarratana27@gmail.com">ggiarratana27@gmail.com</a></div>
+        <button class="copy" type="button" data-copy="v-email" aria-label="Copia indirizzo e-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="actions">
+    <a class="btn save" id="save" href="giuseppe-giarratana.vcf" type="text/vcard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+      Salva contatto
+    </a>
+    <a class="btn li" id="linkedin" href="https://www.linkedin.com/in/giuseppe-giarratana-98930a18a/">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg>
+      LinkedIn
+    </a>
+    <p class="toast" id="toast" role="status"></p>
+  </div>
+</div>
+
+<p class="cv-kicker">Curriculum vitae</p>
+
+<div class="wrap">
+  <div class="cv">
+    <main class="main">
+
+      <section class="sec reveal" aria-labelledby="h-pan">
+        <h2 class="sec-h" id="h-pan">Panoramica</h2>
+        <p class="lead">Laureato in ingegneria informatica con competenze nell'utilizzo di <em>Linux</em>, nella <em>programmazione orientata agli oggetti</em> e nel <em>Cloud</em>. Mi impegno a mantenere un approccio efficiente in tutte le attività, sia professionali che quotidiane, dimostrando una forte attitudine alla produttività e all'ottimizzazione.</p>
+      </section>
+
+      <section class="sec reveal" aria-labelledby="h-exp">
+        <h2 class="sec-h" id="h-exp">Esperienze lavorative</h2>
+        <div class="timeline"><span class="fill"></span>
+          <article class="t-item now">
+            <div class="t-meta"><span class="when">2025 — in corso</span><span class="where">Di Prima Gioielli Group SRL</span></div>
+            <h3>Responsabile Amministrativo</h3>
+            <p>Unisco la gestione contabile all'automazione per ottimizzare i flussi di lavoro. Ho sviluppato software personalizzati in Python, come uno strumento per la rinomina massiva di documenti strutturati: usa <code>pypdf</code> per l'estrazione del testo e <code>re</code> per individuare pattern specifici nei layout, trasformando dati grezzi in informazioni ordinate (data, numero fattura, fornitore) e normalizzando i nomi dei file secondo gli standard aziendali.</p>
+            <p>Partendo da queste prime automazioni ho costruito sistemi più complessi per il controllo dell'inventario: operazioni che richiedevano la selezione manuale delle celle in Excel ora sono un processo automatico che incrocia i conteggi fisici con i dati esportati dal gestionale Mexal, riducendo drasticamente l'errore umano.</p>
+            <div class="chips"><span class="chip">Python</span><span class="chip">pypdf</span><span class="chip">Regex</span><span class="chip">Excel</span><span class="chip">Mexal</span><span class="chip">Automazione</span></div>
+          </article>
+          <article class="t-item">
+            <div class="t-meta"><span class="when">2016 — 2023</span><span class="where">Freelance</span></div>
+            <h3>Tecnico informatico</h3>
+            <p>Selezione e assemblaggio di componenti hardware per computer desktop, con consulenza e prodotti di qualità e un servizio mirato al customer engagement. Il contatto diretto con la clientela mi ha permesso di sviluppare solide competenze comunicative.</p>
+            <div class="chips"><span class="chip">Hardware</span><span class="chip">Assemblaggio PC</span><span class="chip">Consulenza</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="sec reveal" aria-labelledby="h-edu">
+        <h2 class="sec-h" id="h-edu">Istruzione e formazione</h2>
+        <div class="timeline"><span class="fill"></span>
+          <article class="t-item">
+            <div class="t-meta"><span class="when">Mag — Giu 2024</span><span class="where">Corso di formazione</span></div>
+            <h3>Corso Cloud Computing AWS</h3>
+            <div class="stack">
+              <div class="stack-row"><span>Cloud</span><div class="chips"><span class="chip">SaaS</span><span class="chip">IaaS</span><span class="chip">PaaS</span><span class="chip">DaaS</span><span class="chip">vs On-Premises</span></div></div>
+              <div class="stack-row"><span>AWS</span><div class="chips"><span class="chip">EC2</span><span class="chip">ELB</span><span class="chip">IAM</span><span class="chip">S3</span><span class="chip">VPC</span><span class="chip">RDS</span><span class="chip">Aurora DB</span><span class="chip">CloudWatch</span><span class="chip">CloudFront</span><span class="chip">CloudTrail</span><span class="chip">CodeBuild</span><span class="chip">CodeCommit</span><span class="chip">CodePipeline</span><span class="chip">CodeDeploy</span><span class="chip">CloudFormation</span></div></div>
+              <div class="stack-row"><span>DevOps</span><div class="chips"><span class="chip">CI/CD</span><span class="chip">Metriche DevOps</span><span class="chip">Metriche DORA</span><span class="chip">KPI</span></div></div>
+              <div class="stack-row"><span>Docker</span><div class="chips"><span class="chip">File .yml</span><span class="chip">Comandi da shell</span><span class="chip">Uso pratico</span></div></div>
+              <div class="stack-row"><span>Kubernetes</span><div class="chips"><span class="chip">Pod</span><span class="chip">Deployment</span><span class="chip">Volumi</span><span class="chip">Service</span><span class="chip">Ingress</span><span class="chip">Load Balancing</span><span class="chip">ConfigMap</span><span class="chip">Secret</span></div></div>
+            </div>
+          </article>
+          <article class="t-item">
+            <div class="t-meta"><span class="when">2016 — 2024</span><span class="where">Laurea triennale</span></div>
+            <h3>Ingegneria Informatica e delle Telecomunicazioni</h3>
+            <p class="note"><b>Elaborato finale:</b> analisi, approfondimenti e comparazione delle tecniche di estrazione dati da dispositivi Android e Windows in un panorama end-to-end.</p>
+          </article>
+          <article class="t-item">
+            <div class="t-meta"><span class="when">2011 — 2016</span><span class="where">Diploma</span></div>
+            <h3>Liceo delle Scienze Umane</h3>
+            <p class="note">Indirizzo Economico Sociale</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="sec reveal" aria-labelledby="h-sk">
+        <h2 class="sec-h" id="h-sk">Competenze</h2>
+        <ul class="clean skills">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg><span>Conoscenza base di Linux.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg><span>Linguaggio di programmazione Python e sviluppo algoritmi.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg><span>Sicurezza informatica, sistemi di cifratura e protocolli di scambio delle chiavi.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg><span>Gestione delle basi di dati con MySQL.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg><span>Conoscenza base del Cloud Computing e delle strategie DevOps.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg><span>Conoscenza base dei servizi AWS e buona conoscenza delle best practice: EC2, IAM, S3, VPC, CloudWatch, Organizations.</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <aside class="side">
+      <section class="side-box reveal" aria-labelledby="h-lang">
+        <h2 class="sec-h" id="h-lang">Lingue</h2>
+        <p class="lang">Inglese: livello B1</p>
+      </section>
+
+      <section class="sec reveal" aria-labelledby="h-cert">
+        <h2 class="sec-h" id="h-cert">Certificazioni</h2>
+        <ul class="clean cert">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>EIPASS 7 Moduli</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>MIUR · Coding</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>MIUR · Strumenti Informatici Innovativi per la Didattica</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>MIUR · Utilizzo della LIM nella Didattica</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>MIUR · Utilizzo del Tablet nella Didattica</span></li>
+        </ul>
+      </section>
+
+      <section class="sec reveal" aria-labelledby="h-soft">
+        <h2 class="sec-h" id="h-soft">Soft skills</h2>
+        <ul class="clean soft">
+          <li><b>Comunicazione efficiente</b>Da tecnico freelance ho imparato a trasmettere informazioni e idee in modo chiaro.</li>
+          <li><b>Lavoro di squadra</b>Sviluppato all'università nei progetti di gruppo per il superamento degli esami.</li>
+          <li><b>Problem solving</b>Individuare il problema, fare ricerche accurate, valutare e scegliere la soluzione migliore.</li>
+        </ul>
+      </section>
+
+      <section class="sec reveal" aria-labelledby="h-app">
+        <h2 class="sec-h" id="h-app">App</h2>
+        <div class="chips"><span class="chip">Pacchetto Office</span><span class="chip">Photoshop</span><span class="chip">After Effects</span><span class="chip">Illustrator</span><span class="chip">Sony Vegas Pro</span></div>
+      </section>
+
+      <section class="sec hobby reveal" aria-labelledby="h-hob">
+        <h2 class="sec-h" id="h-hob">Hobby e passioni</h2>
+        <p>Sono appassionato di fumetti asiatici, in particolare da Giappone, Cina e Corea. Questa passione mi ha portato a lavorare a progetti di <b>scanlation</b> per uso esclusivamente personale: da <i>scan</i> e <i>translation</i>, è il processo con cui gruppi di fan digitalizzano e traducono opere in altre lingue.</p>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  <p class="gdpr">Autorizzo il trattamento dei dati personali contenuti nel mio curriculum vitae ai sensi del Regolamento UE 2016/679 (GDPR) e della normativa italiana vigente.</p>
+  <span>© 2026 Giuseppe Giarratana</span><span>Caltanissetta, Italia</span>
+</div></footer>
+
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* copia negli appunti */
+  document.querySelectorAll('.copy').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const el=document.getElementById(btn.dataset.copy);
+      const text=el.textContent.trim();
+      const done=()=>{btn.classList.add('ok');setTimeout(()=>btn.classList.remove('ok'),1400)};
+      const fallback=()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)};
+      try{navigator.clipboard.writeText(text).then(done,fallback)}catch(e){fallback()}
+    });
+  });
+
+  /* salva contatto: apre il file .vcf, che il telefono importa in rubrica */
+  const save=document.getElementById('save'), toast=document.getElementById('toast');
+  save.addEventListener('click',e=>{
+    e.preventDefault();
+    fetch(save.getAttribute('href'),{method:'HEAD',cache:'no-store'})
+      .then(r=>{if(!r.ok) throw 0; location.href=save.href})
+      .catch(()=>{toast.textContent='Il salvataggio del contatto funziona sulla versione pubblicata del sito.'});
+  });
+
+  /* comparsa allo scroll */
+  if(!reduce && 'IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight) io.observe(el)});
+  }
+
+  /* riempimento timeline */
+  const lines=[...document.querySelectorAll('.timeline')];
+  function fill(){lines.forEach(tl=>{const r=tl.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*0.75-r.top)/r.height));tl.style.setProperty('--p',reduce?1:p.toFixed(3))})}
+  addEventListener('scroll',fill,{passive:true}); addEventListener('resize',fill); fill();
+
+  /* onde "segnale" nella testata */
+  const cv=document.getElementById('signal'), ctx=cv.getContext('2d');
+  let w=0,h=0;
+  function size(){const d=Math.min(2,devicePixelRatio||1);w=cv.clientWidth;h=cv.clientHeight;cv.width=w*d;cv.height=h*d;ctx.setTransform(d,0,0,d,0,0)}
+  const waves=[{a:18,k:.008,s:.6,o:.22,y:.35},{a:28,k:.005,s:-.4,o:.14,y:.42},{a:12,k:.014,s:1,o:.18,y:.5},{a:38,k:.0035,s:.25,o:.09,y:.3}];
+  function draw(t){
+    ctx.clearRect(0,0,w,h);
+    waves.forEach(wv=>{ctx.beginPath();
+      for(let x=0;x<=w;x+=4){const env=Math.sin(Math.PI*x/w);const y=h*wv.y+Math.sin(x*wv.k+t*0.001*wv.s)*wv.a*(0.4+env*0.6);x?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+      ctx.strokeStyle='rgba(255,255,255,'+wv.o+')';ctx.lineWidth=1.5;ctx.stroke()});
+    if(!reduce) requestAnimationFrame(draw);
+  }
+  size(); addEventListener('resize',size); requestAnimationFrame(draw);
+})();
+</script>
+
+</body>
+</html>
