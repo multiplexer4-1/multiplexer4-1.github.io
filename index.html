@@ -512,7 +512,7 @@ html.lenis,html.lenis body{height:auto}
 
   const smooth=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
   function cylinder(y,vh){
-    const c=vh*.5, half=vh*.5, R=vh*.55;
+    const R=vh*.55;
     /* in fondo alla pagina gli ultimi blocchi non possono salire fino al centro:
        il punto in cui si appiattiscono scende gradualmente verso il bordo inferiore */
     const k=smooth(0,1,(y-(maxScroll-vh*.6))/(vh*.6)), cb=vh*(.5+.42*k), halfB=vh-cb;
@@ -523,14 +523,12 @@ html.lenis,html.lenis body{height:auto}
       if(!near) continue;
       /* distanza dal centro dello schermo misurata dal bordo più vicino:
          un blocco alto che copre il centro resta piatto */
-      let deg=0, op=1, side='t';
+      let deg=0, op=1;
+      const side='t';
       if(top>cb){           /* sotto il centro: si curva all'indietro, si appiattisce salendo */
         const f=smooth(.06,1,(top-cb)/halfB);
         deg=-f*72; op=1-Math.pow(f,1.15);
-      }else if(bot<c){      /* sopra il centro: curvatura più dolce, resta leggibile */
-        const f=smooth(.3,1.15,(c-bot)/half);
-        deg=f*48; op=1-f*.75; side='b';
-      }
+      }                     /* sopra il centro: nessuna piega, le righe restano piatte e piene */
       const z=-R*(1-Math.cos(deg*Math.PI/180));
       const s='perspective(1100px) translateZ('+z.toFixed(1)+'px) rotateX('+deg.toFixed(2)+'deg)';
       const o=Math.max(0,op).toFixed(3);
