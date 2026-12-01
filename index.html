@@ -121,7 +121,7 @@ a.r-value:hover{color:var(--accent)}
 .sec-h{display:flex;align-items:center;gap:.75rem;font-size:1.65rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.03em}
 .sec-h::after{content:"";flex:1;height:1px;background:var(--line)}
 .lead{font-size:1.15rem;max-width:65ch}
-.lead em{font-style:normal;background:linear-gradient(transparent 62%,var(--accent-soft) 62%)}
+.lead em{font-style:normal}
 .cv-kicker{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center;padding-top:3rem}
 
 .timeline{position:relative;display:grid;gap:2rem;padding-left:2rem}
@@ -191,8 +191,6 @@ html.lenis,html.lenis body{height:auto}
 /* parole avvolte dallo script: inline-block così ognuna può ruotare; quelle della stessa riga
    ruotano attorno allo stesso asse, quindi la riga si piega come un pezzo unico */
 .w{display:inline-block}
-.lead em .w{background:linear-gradient(transparent 62%,var(--accent-soft) 62%)}
-.js-lines .lead em{background:none}
 
 @keyframes popIn{from{opacity:0;transform:scale(.5) translateY(8px)}}
 @keyframes rise{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
