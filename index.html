@@ -125,11 +125,10 @@ a.r-value:hover{color:var(--accent)}
 .cv-kicker{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center;padding-top:3rem}
 
 .timeline{position:relative;display:grid;gap:2rem;padding-left:2rem}
-.timeline::before,.timeline .fill{content:"";position:absolute;left:6px;top:.4rem;bottom:.4rem;width:2px;background:var(--line)}
-.timeline .fill{background:var(--accent);transform-origin:top;transform:scaleY(var(--p,1))}
+.timeline .fill{position:absolute;left:6px;top:.4rem;bottom:.4rem;width:2px;background:var(--accent);transform-origin:top;transform:scaleY(var(--p,1))}
 .t-item{position:relative;display:grid;gap:.5rem}
-.t-item::before{content:"";position:absolute;left:calc(-2rem + 1px);top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
-.t-item.now::before{background:var(--accent);animation:ping 2.2s infinite}
+.t-item > .dot{position:absolute;left:calc(-2rem + 1px);top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
+.t-item.now > .dot{background:var(--accent);animation:ping 2.2s infinite}
 .t-meta{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:baseline}
 .t-item h3{font-size:1.4rem;font-weight:700}
 .when{font-family:var(--f-mono);font-size:.78rem;color:var(--accent);background:var(--accent-soft);padding:.15rem .5rem;border-radius:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -147,6 +146,7 @@ code{font-family:var(--f-mono);font-size:.85em;color:var(--accent)}
 
 ul.clean{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
 .skills li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:.6rem;max-width:68ch}
+.ico{display:block;line-height:0}
 .skills svg,.cert svg{width:18px;height:18px;color:var(--accent);margin-top:.2rem}
 
 .side .sec-h{font-size:1.35rem}
@@ -266,14 +266,14 @@ html.lenis,html.lenis body{height:auto}
       <section class="sec reveal" aria-labelledby="h-exp">
         <h2 class="sec-h" id="h-exp">Esperienze lavorative</h2>
         <div class="timeline"><span class="fill"></span>
-          <article class="t-item now">
+          <article class="t-item now"><span class="dot" aria-hidden="true"></span>
             <div class="t-meta"><span class="when">2025 — in corso</span><span class="where">Di Prima Gioielli Group SRL</span></div>
             <h3>Responsabile Amministrativo</h3>
             <p>Unisco la gestione contabile all'automazione per ottimizzare i flussi di lavoro. Ho sviluppato software personalizzati in Python, come uno strumento per la rinomina massiva di documenti strutturati: usa <code>pypdf</code> per l'estrazione del testo e <code>re</code> per individuare pattern specifici nei layout, trasformando dati grezzi in informazioni ordinate (data, numero fattura, fornitore) e normalizzando i nomi dei file secondo gli standard aziendali.</p>
             <p>Partendo da queste prime automazioni ho costruito sistemi più complessi per il controllo dell'inventario: operazioni che richiedevano la selezione manuale delle celle in Excel ora sono un processo automatico che incrocia i conteggi fisici con i dati esportati dal gestionale Mexal, riducendo drasticamente l'errore umano.</p>
             <div class="chips"><span class="chip">Python</span><span class="chip">pypdf</span><span class="chip">Regex</span><span class="chip">Excel</span><span class="chip">Mexal</span><span class="chip">Automazione</span></div>
           </article>
-          <article class="t-item">
+          <article class="t-item"><span class="dot" aria-hidden="true"></span>
             <div class="t-meta"><span class="when">2016 — 2023</span><span class="where">Freelance</span></div>
             <h3>Tecnico informatico</h3>
             <p>Selezione e assemblaggio di componenti hardware per computer desktop, con consulenza e prodotti di qualità e un servizio mirato al customer engagement. Il contatto diretto con la clientela mi ha permesso di sviluppare solide competenze comunicative.</p>
@@ -285,7 +285,7 @@ html.lenis,html.lenis body{height:auto}
       <section class="sec reveal" aria-labelledby="h-edu">
         <h2 class="sec-h" id="h-edu">Istruzione e formazione</h2>
         <div class="timeline"><span class="fill"></span>
-          <article class="t-item">
+          <article class="t-item"><span class="dot" aria-hidden="true"></span>
             <div class="t-meta"><span class="when">Mag — Giu 2024</span><span class="where">Corso di formazione</span></div>
             <h3>Corso Cloud Computing AWS</h3>
             <div class="stack">
@@ -296,12 +296,12 @@ html.lenis,html.lenis body{height:auto}
               <div class="stack-row"><span>Kubernetes</span><div class="chips"><span class="chip">Pod</span><span class="chip">Deployment</span><span class="chip">Volumi</span><span class="chip">Service</span><span class="chip">Ingress</span><span class="chip">Load Balancing</span><span class="chip">ConfigMap</span><span class="chip">Secret</span></div></div>
             </div>
           </article>
-          <article class="t-item">
+          <article class="t-item"><span class="dot" aria-hidden="true"></span>
             <div class="t-meta"><span class="when">2016 — 2024</span><span class="where">Laurea triennale</span></div>
             <h3>Ingegneria Informatica e delle Telecomunicazioni</h3>
             <p class="note"><b>Elaborato finale:</b> analisi, approfondimenti e comparazione delle tecniche di estrazione dati da dispositivi Android e Windows in un panorama end-to-end.</p>
           </article>
-          <article class="t-item">
+          <article class="t-item"><span class="dot" aria-hidden="true"></span>
             <div class="t-meta"><span class="when">2011 — 2016</span><span class="where">Diploma</span></div>
             <h3>Liceo delle Scienze Umane</h3>
             <p class="note">Indirizzo Economico Sociale</p>
@@ -312,12 +312,12 @@ html.lenis,html.lenis body{height:auto}
       <section class="sec reveal" aria-labelledby="h-sk">
         <h2 class="sec-h" id="h-sk">Competenze</h2>
         <ul class="clean skills">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg><span>Conoscenza base di Linux.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg><span>Linguaggio di programmazione Python e sviluppo algoritmi.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg><span>Sicurezza informatica, sistemi di cifratura e protocolli di scambio delle chiavi.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg><span>Gestione delle basi di dati con MySQL.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg><span>Conoscenza base del Cloud Computing e delle strategie DevOps.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg><span>Conoscenza base dei servizi AWS e buona conoscenza delle best practice: EC2, IAM, S3, VPC, CloudWatch, Organizations.</span></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span><span>Conoscenza base di Linux.</span></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span><span>Linguaggio di programmazione Python e sviluppo algoritmi.</span></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span><span>Sicurezza informatica, sistemi di cifratura e protocolli di scambio delle chiavi.</span></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span><span>Gestione delle basi di dati con MySQL.</span></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span><span>Conoscenza base del Cloud Computing e delle strategie DevOps.</span></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span><span>Conoscenza base dei servizi AWS e buona conoscenza delle best practice: EC2, IAM, S3, VPC, CloudWatch, Organizations.</span></li>
         </ul>
       </section>
     </main>
@@ -331,11 +331,11 @@ html.lenis,html.lenis body{height:auto}
       <section class="sec reveal" aria-labelledby="h-cert">
         <h2 class="sec-h" id="h-cert">Certificazioni</h2>
         <ul class="clean cert">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>EIPASS 7 Moduli</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>MIUR · Coding</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>MIUR · Strumenti Informatici Innovativi per la Didattica</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>MIUR · Utilizzo della LIM nella Didattica</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>MIUR · Utilizzo del Tablet nella Didattica</span></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>EIPASS 7 Moduli</span></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>MIUR · Coding</span></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>MIUR · Strumenti Informatici Innovativi per la Didattica</span></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>MIUR · Utilizzo della LIM nella Didattica</span></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>MIUR · Utilizzo del Tablet nella Didattica</span></li>
         </ul>
       </section>
 
@@ -452,7 +452,7 @@ html.lenis,html.lenis body{height:auto}
      - BLOCK: elementi che si piegano interi (titoli, etichette, icone, il riquadro lingue)
      - TEXT: paragrafi spezzati in parole; le parole si raggruppano per riga visiva a ogni cambio di layout
      - ITEMS: contenitori a capo automatico (chip, date/luoghi) i cui figli si raggruppano per riga */
-  const BLOCK='.sec-h,.stack-row > span,.skills li > svg,.cert li > svg,.side-box';
+  const BLOCK='.sec-h,.stack-row > span,.side-box';
   const TEXT='.lead,.t-item > h3,.t-item > p,.skills li,.cert li,.soft li,.hobby p';
   const ITEMS='.chips,.t-meta';
   const outside=el=>!el.parentElement.closest('.side-box');
@@ -478,8 +478,10 @@ html.lenis,html.lenis body{height:auto}
   if(!reduce){
     root.classList.add('js-lines');
     document.querySelectorAll(BLOCK).forEach(el=>{if(el.matches('.side-box')||outside(el)) groups.push({items:[el],block:true})});
-    document.querySelectorAll(TEXT).forEach(el=>{if(outside(el)) groups.push({items:splitWords(el)})});
-    document.querySelectorAll(ITEMS).forEach(el=>{if(outside(el)) groups.push({items:[...el.children]})});
+    /* l'icona (freccia/spunta) si piega insieme alla prima riga del suo testo */
+    document.querySelectorAll(TEXT).forEach(el=>{if(outside(el)) groups.push({items:[...el.querySelectorAll(':scope > .ico'),...splitWords(el)]})});
+    /* il pallino della timeline si piega insieme alla riga data/luogo */
+    document.querySelectorAll(ITEMS).forEach(el=>{if(outside(el)) groups.push({items:[...(el.matches('.t-meta')?el.parentElement.querySelectorAll(':scope > .dot'):[]),...el.children]})});
     groups.forEach(g=>g.items.forEach(el=>el.classList.add('cyl')));
   }
   let units=[]; /* righe: ricalcolate in measure() */
